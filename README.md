@@ -1,6 +1,6 @@
 # Business AI Meeting Companion STT
 
-![cognitiveclass.ai logo](https://cognitiveclass.ai/images/logos/logo.png)
+![Screen Shot](https://github.com/frozzel/Business-AI-Meeting-Companion-STT/blob/e916129e45ec8d3948f0613c8e3e2c43d47caf0a/screen1.png)
 
 ---
 
@@ -16,7 +16,6 @@ In this project, we will:
 ---
 
 ## Learning Objectives
-By the end of this lab, you will be able to:
 
 - Create a Python script to generate text using a model from the **Hugging Face Hub**.
 - Identify key parameters that influence model outputs and switch between LLM models.
