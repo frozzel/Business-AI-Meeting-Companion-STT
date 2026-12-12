@@ -1,57 +1,42 @@
-# Business AI Meeting Companion STT
+# AI Meeting Companion: Speech-to-Text
 
-![Screen Shot](https://github.com/frozzel/Business-AI-Meeting-Companion-STT/blob/e916129e45ec8d3948f0613c8e3e2c43d47caf0a/screen1.png)
+Upload a meeting recording and get a transcript back. The app runs OpenAI's Whisper model locally through Hugging Face Transformers, splits long audio into 30-second chunks, and shows the result in a simple Gradio web app. It's the first stage of a meeting assistant; LLM summaries are the next step (see below).
 
----
+![Screenshot](https://github.com/frozzel/Business-AI-Meeting-Companion-STT/blob/e916129e45ec8d3948f0613c8e3e2c43d47caf0a/screen1.png)
 
-## Introduction
-Imagine attending a business meeting where every conversation is captured by an advanced AI application.  
-This application not only **transcribes discussions with high accuracy** but also **summarizes the meeting**, highlighting key points and decisions.  
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Hugging Face](https://img.shields.io/badge/Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black) ![Whisper](https://img.shields.io/badge/Whisper_(tiny.en)-412991?style=flat-square&logo=openai&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Gradio](https://img.shields.io/badge/Gradio-F97316?style=flat-square&logo=gradio&logoColor=white)
 
-In this project, we will:
-- Use **OpenAI's Whisper** to transform speech into text.  
-- Apply **IBM Watson's AI** to summarize and extract key insights.  
-- Build a user-friendly interface with **Hugging Face Gradio**.  
+## How it works
 
----
-
-## Learning Objectives
-
-- Create a Python script to generate text using a model from the **Hugging Face Hub**.
-- Identify key parameters that influence model outputs and switch between LLM models.
-- Use **Whisper** to accurately convert lecture or meeting recordings into text.
-- Implement **IBM Watson AI** to summarize transcriptions and extract critical points.
-- Build an intuitive interface with **Gradio** for easy interaction.
-
----
-
-## Technology Stack
-- **Programming Language:** Python 3.10.12  
-- **Speech-to-Text:** OpenAI Whisper  
-- **Summarization & Insights:** IBM Watson AI  
-- **Interface:** Hugging Face Gradio  
-- **Workflow Management:** LangChain  
-
----
-
-## Preparing the Environment
-
-### Step 1: Create and activate a virtual environment
-```bash
-pip3 install virtualenv 
-virtualenv my_env   # create virtual environment named my_env
-source my_env/bin/activate   # activate environment
+```mermaid
+flowchart LR
+    A["Meeting audio<br/>(upload)"] --> G["Gradio web app"]
+    G --> P["Transformers pipeline<br/>automatic-speech-recognition"]
+    P --> W["Whisper tiny.en<br/>30-second chunks, batch of 8"]
+    W --> T["Transcript"]
+    T -.-> N["Next: LLM summary<br/>key points · decisions · action items"]
 ```
 
-### Step 2: Install required libraries
-```bash
-pip install transformers==4.36.0 torch==2.1.1 gradio==5.23.2 langchain==0.0.343 ibm_watson_machine_learning==1.0.335 huggingface-hub==0.28.1
-```
-### Step 3: Install ffmpeg
+## Files
+
+- **`speech2text_app.py`**: the Gradio app. Upload audio, get the transcript (runs on port 7860).
+- **`simple_speech2text.py`**: the same Whisper pipeline as a plain script on a sample file.
+- **`hello.py`**: a minimal Gradio example used to set up the interface.
+
+## Run it locally
 
 ```bash
-sudo apt update
-sudo apt install ffmpeg -y
+git clone https://github.com/frozzel/Business-AI-Meeting-Companion-STT.git
+cd Business-AI-Meeting-Companion-STT
+pip install transformers torch gradio
+python speech2text_app.py     # open http://localhost:7860
 ```
 
+## Roadmap
 
+1. Send the transcript to an LLM (watsonx or OpenAI) with a prompt that pulls out key points, decisions and action items.
+2. Switch to a larger Whisper model for better accuracy on long meetings.
+3. Speaker labels, so the summary says who said what.
+
+---
+Built by [Dennis Hickox](https://linkedin.com/in/dennis-hickox-1b0a10227) as part of the IBM AI Developer program
